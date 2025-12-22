@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('inicio');
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -13,32 +14,124 @@ export function Header() {
     setIsMenuOpen(false);
   };
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      });
+    }
+    closeMenu();
+  };
+
+  useEffect(() => {
+    const sections = [
+      'inicio',
+      'portfolio',
+      'diferenciais',
+      'como-funciona',
+      'contato',
+    ];
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      observerCallback,
+      observerOptions,
+    );
+
+    sections.forEach((sectionId) => {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        observer.observe(section);
+      }
+    });
+
+    return () => {
+      sections.forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          observer.unobserve(section);
+        }
+      });
+    };
+  }, []);
+
   return (
     <>
-      <header className="fixed z-99 w-full bg-[#FAFAFA] flex justify-between items-center h-20 px-6 lg:px-0 lg:justify-around">
+      <header className="fixed z-99 w-full bg-[#FAFAFA] flex justify-between items-center h-20 px-10 md:px-20">
         {/* Logo */}
         <span className="uppercase font-bold text-xl">ValeBytes</span>
 
         {/* Menu Desktop */}
         <nav className="hidden lg:block">
           <ul className="flex gap-8 font-medium">
-            <li className="cursor-pointer border-b-2 border-transparent transition-all duration-300 hover:border-[#3A5DFF]">
+            <li
+              onClick={() => scrollToSection('inicio')}
+              className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
+                activeSection === 'inicio'
+                  ? 'border-[#3A5DFF]'
+                  : 'border-transparent'
+              }`}
+            >
               Início
             </li>
-            <li className="cursor-pointer border-b-2 border-transparent transition-all duration-300 hover:border-[#3A5DFF]">
+            <li
+              onClick={() => scrollToSection('portfolio')}
+              className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
+                activeSection === 'portfolio'
+                  ? 'border-[#3A5DFF]'
+                  : 'border-transparent'
+              }`}
+            >
               Portfólio
             </li>
-            <li className="cursor-pointer border-b-2 border-transparent transition-all duration-300 hover:border-[#3A5DFF]">
+            <li
+              onClick={() => scrollToSection('diferenciais')}
+              className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
+                activeSection === 'diferenciais'
+                  ? 'border-[#3A5DFF]'
+                  : 'border-transparent'
+              }`}
+            >
               Diferenciais
             </li>
-            <li className="cursor-pointer border-b-2 border-transparent transition-all duration-300 hover:border-[#3A5DFF]">
+            <li
+              onClick={() => scrollToSection('como-funciona')}
+              className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
+                activeSection === 'como-funciona'
+                  ? 'border-[#3A5DFF]'
+                  : 'border-transparent'
+              }`}
+            >
               Como funciona
             </li>
           </ul>
         </nav>
 
         {/* Botão Desktop */}
-        <button className="hidden lg:block bg-[#3A5DFF] text-[#FAFAFA] cursor-pointer p-2 rounded-lg transition-all duration-300 hover:bg-[#3a5effe1]">
+        <button
+          onClick={() => scrollToSection('contato')}
+          className="hidden lg:block bg-[#3A5DFF] text-[#FAFAFA] cursor-pointer p-2 rounded-lg transition-all duration-300 hover:bg-[#3a5effe1]"
+        >
           Solicitar orçamento
         </button>
 
@@ -74,26 +167,42 @@ export function Header() {
         <nav className="p-6">
           <ul className="flex flex-col gap-6 font-medium">
             <li
-              className="cursor-pointer py-2 border-b border-gray-100 transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF]"
-              onClick={closeMenu}
+              className={`cursor-pointer py-2 border-b transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF] ${
+                activeSection === 'inicio'
+                  ? 'text-[#3A5DFF] border-[#3A5DFF]'
+                  : 'border-gray-100'
+              }`}
+              onClick={() => scrollToSection('inicio')}
             >
               Início
             </li>
             <li
-              className="cursor-pointer py-2 border-b border-gray-100 transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF]"
-              onClick={closeMenu}
+              className={`cursor-pointer py-2 border-b transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF] ${
+                activeSection === 'portfolio'
+                  ? 'text-[#3A5DFF] border-[#3A5DFF]'
+                  : 'border-gray-100'
+              }`}
+              onClick={() => scrollToSection('portfolio')}
             >
               Portfólio
             </li>
             <li
-              className="cursor-pointer py-2 border-b border-gray-100 transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF]"
-              onClick={closeMenu}
+              className={`cursor-pointer py-2 border-b transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF] ${
+                activeSection === 'diferenciais'
+                  ? 'text-[#3A5DFF] border-[#3A5DFF]'
+                  : 'border-gray-100'
+              }`}
+              onClick={() => scrollToSection('diferenciais')}
             >
               Diferenciais
             </li>
             <li
-              className="cursor-pointer py-2 border-b border-gray-100 transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF]"
-              onClick={closeMenu}
+              className={`cursor-pointer py-2 border-b transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF] ${
+                activeSection === 'como-funciona'
+                  ? 'text-[#3A5DFF] border-[#3A5DFF]'
+                  : 'border-gray-100'
+              }`}
+              onClick={() => scrollToSection('como-funciona')}
             >
               Como funciona
             </li>
@@ -102,7 +211,7 @@ export function Header() {
         {/* Botão Mobile */}
         <button
           className="ml-6 bg-[#3A5DFF] text-[#FAFAFA] cursor-pointer p-3 rounded-lg transition-all duration-300 hover:bg-[#3a5effe1]"
-          onClick={closeMenu}
+          onClick={() => scrollToSection('contato')}
         >
           Solicitar orçamento
         </button>
