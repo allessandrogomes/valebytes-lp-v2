@@ -36,6 +36,7 @@ export function Header() {
       'portfolio',
       'diferenciais',
       'como-funciona',
+      'desenvolvedor',
       'contato',
     ];
 
@@ -83,7 +84,7 @@ export function Header() {
 
         {/* Menu Desktop */}
         <nav className="hidden lg:block">
-          <ul className="flex gap-8 font-medium">
+          <ul className="flex gap-6 xl:gap-8 font-medium">
             <li
               onClick={() => scrollToSection('inicio')}
               className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
@@ -123,6 +124,16 @@ export function Header() {
               }`}
             >
               Como funciona
+            </li>
+            <li
+              onClick={() => scrollToSection('desenvolvedor')}
+              className={`cursor-pointer border-b-2 transition-all duration-300 hover:border-[#3A5DFF] ${
+                activeSection === 'desenvolvedor'
+                  ? 'border-[#3A5DFF]'
+                  : 'border-transparent'
+              }`}
+            >
+              Nosso time
             </li>
           </ul>
         </nav>
@@ -205,6 +216,16 @@ export function Header() {
               onClick={() => scrollToSection('como-funciona')}
             >
               Como funciona
+            </li>
+            <li
+              className={`cursor-pointer py-2 border-b transition-all duration-300 hover:text-[#3A5DFF] hover:border-[#3A5DFF] ${
+                activeSection === 'desenvolvedor'
+                  ? 'text-[#3A5DFF] border-[#3A5DFF]'
+                  : 'border-gray-100'
+              }`}
+              onClick={() => scrollToSection('desenvolvedor')}
+            >
+              Nosso time
             </li>
           </ul>
         </nav>

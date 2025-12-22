@@ -7,7 +7,7 @@ export function Developer() {
   return (
     <SectionLayout id="desenvolvedor">
       <HeaderSection
-        title="Conheça o desenvolvedor"
+        title="Conheça nosso time"
         subtitle="Por trás de cada projeto, há um desenvolvedor dedicado a transformar suas ideias em realidade digital."
       />
 
@@ -26,7 +26,7 @@ export function Developer() {
         {/* Informações */}
         <div className="flex-1 text-center lg:text-left">
           <h3 className="text-2xl sm:text-3xl font-bold mb-2">
-            Allessandro Gomes
+            Alessandro Gomes
           </h3>
           <p className="text-lg sm:text-xl text-[#3A5DFF] font-semibold mb-4 md:mb-6">
             Desenvolvedor Web Full Stack
